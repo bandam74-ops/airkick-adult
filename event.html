@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Event — AIRKICK ADULT 이벤트 · 소식</title>
+  <meta name="description" content="AIRKICK ADULT의 새로운 이벤트와 소식, 공지를 확인하세요." />
+  <meta name="theme-color" content="#F7F4EF" />
+  <link rel="icon" href="assets/img/logo-airkick.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="event">
+  <header id="siteHeader" class="header"></header>
+
+  <main>
+    <section class="page-hero">
+      <img class="bg-photo bg-photo--right" src="assets/img/coach-park-1.jpg" alt="" aria-hidden="true" />
+      <div class="container">
+        <p class="page-hero__p reveal">4P — EVENT &amp; NEWS</p>
+        <h1 class="page-hero__title reveal"><span class="en">What's</span><br /><span class="en en--italic">New.</span></h1>
+        <p class="page-hero__lead reveal">운동이 끝나도 이어지는 즐거움.<br /><strong>에어킥의 새로운 이벤트와 소식</strong>을 만나보세요.</p>
+      </div>
+    </section>
+
+    <section class="section board">
+      <div class="container">
+        <div id="eventFeatured"></div>
+
+        <div class="board-head reveal">
+          <h2 class="title"><span class="en">Event</span> <span class="en en--italic accent">&amp; News</span></h2>
+          <div class="gallery-filter board-filter" id="eventFilter" role="tablist" aria-label="분류"></div>
+        </div>
+        <div class="board-grid" id="eventBoard"></div>
+
+        <div class="sns-buttons reveal" style="justify-content:center;margin-top:56px">
+          <a class="btn btn--dark" data-site="instagram" data-keep-text target="_blank" rel="noopener">Instagram에서 소식 받기</a>
+          <a class="btn btn--line" data-site="blog" data-keep-text target="_blank" rel="noopener">Blog 후기 보기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/events.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/board.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

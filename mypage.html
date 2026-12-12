@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Schedule — AIRKICK ADULT 내 예약</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F7F4EF" />
+  <link rel="icon" href="assets/img/logo-airkick.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="my">
+  <header id="siteHeader" class="header"></header>
+
+  <main class="section my" id="mypage">
+    <div class="container">
+      <!-- 로그인 -->
+      <div class="login" id="loginBox">
+        <p class="eyebrow" style="justify-content:center">My Schedule</p>
+        <h1 class="title"><span class="en">Welcome</span> <span class="en en--italic accent">back.</span></h1>
+        <p>로그인하면 월간 계획표에서 나의 수업 · 개인 P.T 예약 현황을 확인할 수 있습니다.</p>
+        <form class="form" id="loginForm" novalidate>
+          <label class="field"><span>이름</span><input type="text" name="name" autocomplete="name" required /></label>
+          <label class="field"><span>연락처</span><input type="tel" name="phone" autocomplete="tel" placeholder="010-0000-0000" required /></label>
+          <button type="submit" class="btn btn--blue btn--block">로그인</button>
+          <p class="form__msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="login__help">아직 회원이 아니신가요? <a href="index.html#consult">상담 예약하기</a></p>
+      </div>
+
+      <!-- 월간 계획표 -->
+      <div id="calendarBox" hidden>
+        <div class="cal-top">
+          <div>
+            <p class="cal-top__user" id="calUser"></p>
+            <h1 id="calTitle"></h1>
+          </div>
+          <div class="cal-ctrl">
+            <button type="button" id="calPrev" aria-label="이전 달">←</button>
+            <button type="button" id="calNext" aria-label="다음 달">→</button>
+            <button type="button" class="btn btn--line" id="logoutBtn">로그아웃</button>
+          </div>
+        </div>
+        <p class="preview-note" id="previewNote">현재 <b>미리보기 모드</b>입니다. 예약 시스템이 연동되면 실제 회원님의 예약 일정이 표시됩니다.</p>
+        <div class="cal-layout">
+          <div class="cal-grid" id="calGrid"></div>
+          <aside class="cal-side">
+            <p class="cal-side__count" id="calCount">0</p>
+            <p class="cal-side__label">이번 달 예약된 수업</p>
+            <ul class="cal-list" id="calList"></ul>
+            <a href="class.html#schedule" class="btn btn--ivory btn--block" style="margin-top:24px">전체 시간표 보기</a>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="siteFooter" class="footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

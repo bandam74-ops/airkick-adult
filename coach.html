@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coach — AIRKICK ADULT 강사진</title>
+  <meta name="description" content="이보다 더 강력할 수는 없다. 초호화 스펙은 기본, AIRKICK ADULT 지도진을 소개합니다." />
+  <meta name="theme-color" content="#F7F4EF" />
+  <link rel="icon" href="assets/img/logo-airkick.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="coach">
+  <header id="siteHeader" class="header"></header>
+
+  <main>
+    <section class="page-hero coach-hero">
+      <img class="bg-photo bg-photo--right" src="assets/img/coach-park-4.jpg" alt="" aria-hidden="true" />
+      <div class="container">
+        <p class="page-hero__p reveal">3P — COACH</p>
+        <h1 class="page-hero__title reveal"><span class="en">The</span><br /><span class="en en--italic">Strongest.</span></h1>
+        <p class="page-hero__lead reveal"><strong>이보다 더 강력할 수는 없다.</strong><br />초호화 스펙은 기본, 얼짱 지도진 포진.</p>
+      </div>
+    </section>
+
+    <!-- ============ COACHES ============ -->
+    <section class="section">
+      <div class="container">
+        <!-- 메인 강사 -->
+        <div class="coach-group">
+          <div class="group-label reveal">
+            <h2>Main <em>Coach</em></h2>
+            <span>메인 강사</span>
+          </div>
+          <!-- 강사 정보는 assets/js/config.js 의 COACHES 에서 수정합니다 -->
+          <div class="coach-main" data-coaches="main"></div>
+        </div>
+
+        <!-- 가끔 강사 -->
+        <div class="coach-group">
+          <div class="group-label reveal">
+            <h2>Guest <em>Coach</em></h2>
+            <span>가끔 강사</span>
+          </div>
+          <div class="coach-sub" data-coaches="guest"></div>
+        </div>
+
+        <!-- 멘토 · 자문위원 -->
+        <div class="coach-group">
+          <div class="group-label reveal">
+            <h2>Mentor <em>&amp;</em> Advisor</h2>
+            <span>멘토 · 자문위원</span>
+          </div>
+          <div class="coach-mentor" data-coaches="mentor"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section coach-cta">
+      <div class="container coach-cta__inner reveal">
+        <p class="headline-ko">이보다 더 강력한 지도진과<br /><strong>지금 상담해 보세요.</strong></p>
+        <a href="index.html#consult" class="btn btn--ivory">지도진과 상담하기 <span class="arrow">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="profile-modal" id="profileModal" aria-labelledby="profileName">
+    <button type="button" class="profile__close" data-close aria-label="닫기">×</button>
+    <div class="profile" id="profileContent"></div>
+  </dialog>
+
+  <footer id="siteFooter" class="footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

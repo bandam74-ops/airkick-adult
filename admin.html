@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — AIRKICK ADULT 운영자 코너</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F7F4EF" />
+  <link rel="icon" href="assets/img/logo-airkick.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="admin">
+  <header id="siteHeader" class="header"></header>
+
+  <main class="admin" id="admin">
+    <!-- 잠금 화면 -->
+    <section class="admin-lock" id="lockView">
+      <div class="admin-lock__box">
+        <p class="page-hero__p">5P — ADMIN</p>
+        <h1 class="title"><span class="en">Operator</span><br /><span class="en en--italic accent">Corner.</span></h1>
+        <p class="admin-lock__lead" id="lockLead">운영자 전용 공간입니다.</p>
+        <form class="form" id="lockForm" novalidate>
+          <label class="field"><span>운영자 비밀번호</span><input type="password" name="pw" autocomplete="current-password" required /></label>
+          <label class="field" id="pw2Field" hidden><span>비밀번호 확인</span><input type="password" name="pw2" autocomplete="new-password" /></label>
+          <button type="submit" class="btn btn--dark btn--block" id="lockBtn">잠금 해제</button>
+          <p class="form__msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="admin-lock__note">
+          <b>개인정보 보호 안내</b>
+          <p>회원 정보는 서버로 전송되지 않으며, 운영자 비밀번호로 <strong>암호화</strong>되어 이 브라우저에만 저장됩니다.
+          비밀번호를 잊으면 복구할 수 없으니 꼭 기록해 두시고, 주기적으로 <strong>백업 파일</strong>을 내려받아 주세요.</p>
+          <label class="admin-import">
+            <input type="file" accept=".json,application/json" id="importOnLock" />
+            <span>백업 파일 불러오기</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대시보드 -->
+    <section class="admin-app" id="appView" hidden>
+      <div class="container">
+        <div class="admin-top">
+          <div>
+            <p class="page-hero__p">5P — ADMIN</p>
+            <h1 class="admin-top__title">운영자 코너</h1>
+          </div>
+          <div class="admin-top__tools">
+            <button type="button" class="btn btn--line" id="exportBtn">백업 내보내기</button>
+            <label class="btn btn--line admin-file">불러오기<input type="file" accept=".json,application/json" id="importBtn" /></label>
+            <button type="button" class="btn btn--dark" id="lockNow">잠금</button>
+          </div>
+        </div>
+
+        <!-- 두 가지 분류 -->
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-tab="members">
+            <span class="admin-tab__no">01</span>
+            <span class="admin-tab__en">Members</span>
+            <b>회원 정보</b>
+            <small>회원 인적사항 입력 · 확인</small>
+            <span class="admin-tab__count" id="memberCount">0</span>
+          </button>
+          <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="consults">
+            <span class="admin-tab__no">02</span>
+            <span class="admin-tab__en">Consulting</span>
+            <b>운동 상담</b>
+            <small>운동 목표 상담 기록</small>
+            <span class="admin-tab__count" id="consultCount">0</span>
+          </button>
+        </div>
+
+        <!-- 01 회원 정보 -->
+        <div class="admin-panel" data-panel="members">
+          <div class="admin-toolbar">
+            <label class="admin-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input type="search" id="memberSearch" placeholder="이름 · 연락처 · 회원번호 검색" /></label>
+            <div class="admin-chips" id="freqFilter">
+              <button type="button" class="is-active" data-freq="">전체</button>
+              <button type="button" data-freq="주 3회">주 3회</button>
+              <button type="button" data-freq="주 4회">주 4회</button>
+              <button type="button" data-freq="주 5회">주 5회</button>
+            </div>
+            <button type="button" class="btn btn--blue" id="newMember">+ 신규 회원 등록</button>
+          </div>
+          <div class="admin-table" id="memberList"></div>
+        </div>
+
+        <!-- 02 운동 상담 -->
+        <div class="admin-panel" data-panel="consults" hidden>
+          <div class="admin-notice">
+            <b>운동 상담 · 기본 버전</b>
+            <span>회원별 운동 상담 내용을 기록합니다. 세부 상담 기능(목표별 컨설팅 · 목표 달성 프로젝트)은 추후 확장 예정입니다.</span>
+          </div>
+          <div class="admin-toolbar">
+            <label class="admin-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input type="search" id="consultSearch" placeholder="이름 · 상담 내용 검색" /></label>
+            <button type="button" class="btn btn--blue" id="newConsult">+ 상담 기록 추가</button>
+          </div>
+          <div class="admin-table" id="consultList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 회원 등록/수정 -->
+  <dialog class="admin-dialog" id="memberDialog" aria-labelledby="memberDialogTitle">
+    <form id="memberForm" novalidate>
+      <div class="admin-dialog__head">
+        <h2 id="memberDialogTitle">신규 회원 등록</h2>
+        <button type="button" class="profile__close" data-dclose aria-label="닫기">×</button>
+      </div>
+      <div class="admin-dialog__body" id="memberFormBody"></div>
+      <div class="admin-dialog__foot">
+        <p class="form__msg" role="status" aria-live="polite"></p>
+        <button type="button" class="btn btn--line" data-dclose>취소</button>
+        <button type="submit" class="btn btn--blue">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 회원 상세 -->
+  <dialog class="admin-dialog admin-dialog--card" id="memberView" aria-label="회원 개인카드">
+    <div class="admin-dialog__head">
+      <h2>개인카드</h2>
+      <div class="admin-dialog__actions">
+        <button type="button" class="btn btn--line" id="printMember">인쇄</button>
+        <button type="button" class="btn btn--line" id="editMember">수정</button>
+        <button type="button" class="btn btn--blue" id="consultMember">상담 기록 추가</button>
+        <button type="button" class="profile__close" data-dclose aria-label="닫기">×</button>
+      </div>
+    </div>
+    <div class="admin-dialog__body print-area" id="memberCard"></div>
+    <div class="admin-dialog__foot">
+      <button type="button" class="admin-danger" id="deleteMember">회원 삭제</button>
+    </div>
+  </dialog>
+
+  <!-- 상담 기록 -->
+  <dialog class="admin-dialog" id="consultDialog" aria-labelledby="consultDialogTitle">
+    <form id="consultForm" novalidate>
+      <div class="admin-dialog__head">
+        <h2 id="consultDialogTitle">상담 기록 추가</h2>
+        <button type="button" class="profile__close" data-dclose aria-label="닫기">×</button>
+      </div>
+      <div class="admin-dialog__body" id="consultFormBody"></div>
+      <div class="admin-dialog__foot">
+        <button type="button" class="admin-danger" id="deleteConsult" hidden>삭제</button>
+        <p class="form__msg" role="status" aria-live="polite"></p>
+        <button type="button" class="btn btn--line" data-dclose>취소</button>
+        <button type="submit" class="btn btn--blue">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer id="siteFooter" class="footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
