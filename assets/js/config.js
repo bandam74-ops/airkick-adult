@@ -7,12 +7,12 @@ window.SITE = {
   brand: 'AIRKICK ADULT',
   city: '천안',
 
-  phone: '041-000-0000',                      // TODO: 실제 전화번호
-  address: '충남 천안시 ○○구 ○○로 00, 0층',      // TODO: 실제 주소
+  phone: '0507-1409-6542',                    // 네이버 플레이스 기준
+  address: '충남 천안시 서북구 불당25로 226 골든스퀘어 6층',  // 에어킥 태권도 신불당 본관
   hours: '평일 10:00 – 23:00 · 주말 개인 P.T / 이벤트',
 
-  instagram: 'https://www.instagram.com/',    // TODO: 인스타그램 주소
-  blog: 'https://blog.naver.com/',            // TODO: 블로그 주소
+  instagram: 'https://www.instagram.com/airkick_tkd',
+  blog: 'https://blog.naver.com/bandam74',
 
   /* 상담 예약 → 관리자 카카오톡 전송
      1) kakaoChannel: 카카오톡 채널 1:1 채팅 주소 (예: https://pf.kakao.com/_xxxxx/chat)
@@ -114,7 +114,13 @@ window.COACHES = {
       name: '박동영', rank: '교수', role: 'Mentor', initial: 'P', photo: 'assets/img/mentor/park-profile.jpg',
       title: '대한태권도협회 성인태권도 활성화 TF팀 강사',
       career: [
-        '2012 — 대한태권도협회 성인태권도 활성화 TF팀 강사',
+        '현) 백석대학교 스포츠과학부 교수',
+        '2012~ 대한태권도협회 성인활성화 지도자 강사 (성인태권도 활성화 TF팀)',
+        'MBC 다이어트 코리아 멘토 · 강사',
+        '대한태권도협회 강사',
+        '국가대표시범단 부감독',
+        '충남태권도시범단 감독',
+        '전) 헬리포니아 휘트니스 퍼스널 트레이너',
         '압구정동 퍼스널트레이너 활동',
         '에어킥 입시 · 전문 선수단 육성 지도'
       ],
