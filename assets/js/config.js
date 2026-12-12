@@ -111,7 +111,7 @@ window.COACHES = {
   ],
   mentor: [
     {
-      name: '박동영', rank: '교수', role: 'Mentor', initial: 'P', photo: 'assets/img/coach-park-1.jpg',
+      name: '박동영', rank: '교수', role: 'Mentor', initial: 'P', photo: 'assets/img/mentor/park-profile.jpg',
       title: '대한태권도협회 성인태권도 활성화 TF팀 강사',
       career: [
         '2012 — 대한태권도협회 성인태권도 활성화 TF팀 강사',
